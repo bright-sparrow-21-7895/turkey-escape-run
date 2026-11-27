@@ -1,0 +1,119 @@
+/* Gobble Run — page chrome around the canvas: a harvest-table look, cream and
+   cranberry, with the game itself drawn on the canvas by the src/ modules. */
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #2a1608;
+  font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  color: #fff7ea;
+  padding: 18px;
+}
+
+.stage-wrap {
+  position: relative;
+  width: min(960px, 100%);
+}
+
+canvas#game {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  border: 3px solid #120a04;
+  background: #ffe9bd;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+  font-size: 15px;
+}
+.hud-item {
+  background: rgba(24, 12, 4, 0.78);
+  border-radius: 9px;
+  padding: 6px 11px;
+  margin-right: 6px;
+  white-space: nowrap;
+}
+.hud-item b { color: #ffd166; }
+.hud[hidden] { display: none; }
+.hud-mid { flex: 1; max-width: 340px; }
+.progress {
+  position: relative;
+  height: 22px;
+  background: rgba(24, 12, 4, 0.78);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #e07b39, #d93609); }
+.progress-label {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-size: 12.5px; font-weight: 700; letter-spacing: 0.02em;
+}
+.meter { display: inline-block; width: 74px; height: 10px; background: #57402a; border-radius: 99px; vertical-align: middle; overflow: hidden; }
+.meter-fill { display: block; height: 100%; width: 100%; background: #7bc950; }
+
+/* ---------- overlay screens ---------- */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 30px 44px;
+  background: rgba(26, 12, 3, 0.82);
+  border-radius: 14px;
+}
+.screen[hidden] { display: none; }
+.screen h1 {
+  margin: 0;
+  font-size: 56px;
+  letter-spacing: -1px;
+  color: #ffb703;
+  text-shadow: 0 3px 0 #7a2d0c;
+}
+.subtitle { margin: 0; font-size: 20px; font-weight: 700; color: #ffd9a0; letter-spacing: 0.14em; text-transform: uppercase; }
+.story { margin: 4px 0; max-width: 620px; font-size: 16.5px; line-height: 1.5; }
+.howto { text-align: left; margin: 6px 0; padding-left: 20px; font-size: 15px; line-height: 1.55; }
+.howto b { color: #ffd166; }
+.big-button {
+  margin-top: 8px;
+  font-size: 20px;
+  font-weight: 800;
+  padding: 14px 34px;
+  border: none;
+  border-radius: 12px;
+  background: #d93609;
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 5px 0 #7a2d0c;
+}
+.big-button:hover { background: #e8491d; }
+.big-button:active { transform: translateY(3px); box-shadow: 0 2px 0 #7a2d0c; }
+.keys-note { margin: 2px 0 0; font-size: 13px; color: #cdb894; }
+.final-score { font-size: 18px; }
+.final-score b { color: #ffd166; }
+
+@media (max-width: 640px) {
+  .screen { padding: 20px; }
+  .screen h1 { font-size: 38px; }
+  .story, .howto { font-size: 13.5px; }
+  .hud { font-size: 12.5px; }
+  .hud-mid { display: none; }
+}

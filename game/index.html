@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gobble Run — The Great Turkey Escape</title>
+<meta name="description" content="A turkey escape game: outrun the farmer, dodge the oven and the carving knives, and reach the gate before Thanksgiving.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage-wrap">
+  <canvas id="game" width="960" height="540" aria-label="Gobble Run game canvas"></canvas>
+
+  <div class="hud" id="hud" hidden>
+    <div class="hud-left">
+      <span class="hud-item">Score <b id="hudScore">0</b></span>
+      <span class="hud-item">Feathers <b id="hudLives">♥♥♥</b></span>
+    </div>
+    <div class="hud-mid">
+      <div class="progress" title="Distance to the gate"><div class="progress-fill" id="hudProgress"></div><span class="progress-label" id="hudDistance">0 m to the gate</span></div>
+    </div>
+    <div class="hud-right">
+      <span class="hud-item farmer-meter">Farmer <span class="meter"><span class="meter-fill" id="hudFarmer"></span></span></span>
+    </div>
+  </div>
+
+  <section class="screen" id="titleScreen">
+    <h1>Gobble Run</h1>
+    <p class="subtitle">The Great Turkey Escape</p>
+    <p class="story">Thanksgiving is tomorrow, and you are the main course. The farmer has his list, the oven is warming up, and the carving knives are out. Run, turkey, run — the farm gate is 1,800 metres away.</p>
+    <ul class="howto">
+      <li><b>Space / ↑ / click</b> — jump fences, ovens and pitchforks</li>
+      <li><b>↓</b> — duck the flying carving knives</li>
+      <li><b>Hold ↓ beside a hay bale</b> — hide; the farmer loses your trail</li>
+      <li><b>Corn</b> scores, <b>pie</b> wins back a feather. Three hits and you are caught — and if the farmer lays a hand on you, it is over.</li>
+    </ul>
+    <button class="big-button" id="startButton">Start running</button>
+    <p class="keys-note">Keyboard and mouse both work. Sound on for full panic.</p>
+  </section>
+
+  <section class="screen" id="endScreen" hidden>
+    <h1 id="endTitle">Caught!</h1>
+    <p class="story" id="endStory"></p>
+    <p class="final-score">Final score <b id="endScore">0</b> · distance <b id="endDistance">0 m</b></p>
+    <button class="big-button" id="restartButton">Run again</button>
+    <p class="keys-note">or press R</p>
+  </section>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
